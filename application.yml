@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/urlshort_db
+    username: urlshort_app
+    password: urlshort_app_pwd
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      open-in-view: false # we manage schema manually; do not auto-create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+server:
+  port: 8080
